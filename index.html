@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA | Digital Universe</title>
+<style>
+:root{
+ --bg:#090b17;--surface:#11172b;--glass:rgba(24,31,55,.78);
+ --line:rgba(255,255,255,.09);--white:#f8f9ff;
+ --muted:#929bb7;--blue:#438bff;--pink:#ff4fa3;
+ --yellow:#ffd84d;--radius:20px;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Inter,system-ui,Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 10% 10%,#244c9a42,transparent 38%),
+ radial-gradient(ellipse at 90% 20%,#a62d7840,transparent 35%),
+ radial-gradient(ellipse at 60% 95%,#d5a82d22,transparent 35%);
+ animation:ambient 12s ease-in-out infinite alternate;
+}
+@keyframes ambient{
+ from{filter:hue-rotate(0deg);transform:scale(1)}
+ to{filter:hue-rotate(22deg);transform:scale(1.12)}
+}
+*{scrollbar-width:thin;scrollbar-color:#3c4a71 transparent}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+ height:76px;position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;background:#090d1de8;
+ backdrop-filter:blur(20px);border-bottom:1px solid var(--line);
+}
+.logo{font-size:25px;font-weight:950;letter-spacing:3px}
+.logo span{color:var(--blue)}
+.logo i{font-style:normal;color:var(--pink)}
+.top-right{display:flex;align-items:center;gap:14px}
+.search{
+ width:min(310px,35vw);padding:12px 16px;
+ background:#151c32;border:1px solid var(--line);
+ border-radius:12px;color:white;outline:none;
+}
+.avatar{
+ width:38px;height:38px;border-radius:12px;
+ display:grid;place-items:center;font-weight:900;
+ background:linear-gradient(135deg,var(--blue),var(--pink));
+}
+.layout{display:flex;min-height:calc(100vh - 76px)}
+.sidebar{
+ width:245px;flex-shrink:0;padding:25px 15px;
+ background:#0b1020b8;border-right:1px solid var(--line);
+}
+.section-label{
+ color:#687491;font-size:10px;font-weight:800;
+ letter-spacing:2px;padding:17px 12px 8px;
+}
+.nav{
+ display:flex;align-items:center;gap:13px;
+ width:100%;padding:13px 14px;margin:4px 0;
+ border:1px solid transparent;border-radius:12px;
+ color:#aab4d0;background:transparent;text-align:left;
+ transition:.25s;
+}
+.nav:hover{background:#ffffff0b;color:white;transform:translateX(3px)}
+.nav.active{
+ color:white;background:linear-gradient(100deg,#438bff28,#ff4fa31c);
+ border-color:#638cff55;box-shadow:inset 3px 0 var(--blue);
+}
+.nav .ico{font-size:19px;width:22px}
+main{width:100%;max-width:1600px;padding:32px;margin:auto}
+.page{animation:appear .4s ease}
+.hidden{display:none!important}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px;flex-wrap:wrap;
+}
+h1{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-1.5px}
+h2{font-size:21px;margin:0 0 18px}
+h3{margin:0 0 10px;font-size:16px}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.gradient-text{
+ background:linear-gradient(100deg,var(--blue),var(--pink),var(--yellow));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.btn{
+ padding:12px 17px;border:0;border-radius:12px;
+ color:#080c19;font-weight:850;
+ background:linear-gradient(110deg,var(--yellow),#ffb84d);
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #ffd84d30}
+.btn.blue{background:linear-gradient(110deg,var(--blue),#8b79ff);color:white}
+.btn.pink{background:linear-gradient(110deg,var(--pink),#ff8bca);color:white}
+.glass{
+ background:var(--glass);border:1px solid var(--line);
+ border-radius:var(--radius);backdrop-filter:blur(16px);
+ box-shadow:0 15px 45px #00000018;
+}
+.hero{
+ position:relative;overflow:hidden;padding:35px;
+ min-height:245px;margin-bottom:24px;
+ background:linear-gradient(110deg,#172b55e8,#322044dc,#27233a);
+ border:1px solid #718bd44a;border-radius:25px;
+}
+.hero:after{
+ content:"N";position:absolute;right:8%;top:-100px;
+ font-size:330px;font-weight:950;color:#ffffff09;
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{
+ color:var(--yellow);font-size:11px;font-weight:900;
+ letter-spacing:3px;
+}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:15px 0}
+.hero p{color:#c2cce7;line-height:1.7}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;margin:20px 0 28px;
+}
+.stat{padding:22px;position:relative;overflow:hidden}
+.stat:after{
+ content:"";position:absolute;width:90px;height:90px;
+ right:-40px;top:-40px;border-radius:50%;
+ background:var(--glow);filter:blur(35px);opacity:.6;
+}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-number{font-size:32px;font-weight:900;margin-top:13px}
+.stat-icon{font-size:22px}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{padding:23px;margin-bottom:18px}
+.panel-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:20px;
+}
+.activity{display:flex;align-items:center;gap:12px;margin:17px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.activity small{display:block;color:var(--muted);margin-top:4px}
+.progress{
+ height:8px;background:#29314a;border-radius:20px;overflow:hidden;
+ margin-top:12px;
+}
+.progress span{
+ display:block;height:100%;width:var(--w);
+ background:linear-gradient(90deg,var(--blue),var(--pink),var(--yellow));
+ border-radius:20px;animation:load 1.3s ease;
+}
+@keyframes load{from{width:0}to{width:var(--w)}}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick{
+ padding:19px 12px;text-align:center;cursor:pointer;
+ border:1px solid var(--line);border-radius:15px;
+ background:#ffffff05;transition:.25s;
+}
+.quick:hover{background:#438bff18;transform:translateY(-5px);border-color:#438bff66}
+.quick b{display:block;margin-top:10px;font-size:13px}
+.quick span{font-size:25px}
+.input{
+ width:100%;padding:14px 15px;margin:9px 0;
+ background:#0b1020;border:1px solid #303b5b;
+ border-radius:12px;color:white;outline:none;
+}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #438bff18}
+textarea.input{min-height:120px;resize:vertical}
+.item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;padding:16px;margin:10px 0;
+ border:1px solid var(--line);border-radius:13px;background:#ffffff05;
+}
+.delete{
+ background:#ff4fa320;color:#ff8bbf;border:1px solid #ff4fa344;
+ border-radius:9px;padding:8px 12px;
+}
+.chatbox{min-height:280px;max-height:440px;overflow-y:auto;padding:18px}
+.bubble{
+ max-width:85%;padding:14px 16px;border-radius:15px;
+ margin:12px 0;line-height:1.6;font-size:14px;
+}
+.bot{background:#1b2744;border:1px solid #438bff44}
+.user{background:#48243e;border:1px solid #ff4fa344;margin-left:auto}
+.tool-result{font-size:22px;color:var(--yellow);font-weight:800;margin-top:15px}
+.chart{
+ display:flex;align-items:end;gap:12px;height:150px;padding-top:10px;
+}
+.bar{
+ flex:1;border-radius:8px 8px 2px 2px;min-width:10px;
+ background:linear-gradient(0deg,var(--blue),var(--pink));
+ animation:barload 1s ease;position:relative;
+}
+@keyframes barload{from{height:0}to{height:var(--h)}}
+.bar:nth-child(2n){background:linear-gradient(0deg,var(--yellow),var(--pink))}
+.bar-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:11px;margin-top:10px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.footer{color:#66708d;text-align:center;padding:30px;font-size:12px}
+@media(max-width:950px){
+ .sidebar{width:205px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .topbar{height:65px;padding:0 14px}
+ .search{width:38vw}
+ .top-right{gap:7px}
+ .sidebar{
+  width:100%;display:flex;overflow-x:auto;padding:8px;
+  position:sticky;top:65px;z-index:10;
+  border-right:0;border-bottom:1px solid var(--line);
+  background:#0b1020f5;
+ }
+ .section-label{display:none}
+ .nav{width:auto;min-width:max-content;margin:0 3px;padding:10px}
+ .nav .ico{width:auto}
+ .layout{display:block}
+ main{padding:20px 14px}
+ .hero{padding:25px 20px}
+ .stats{gap:10px}
+ .stat{padding:16px}
+ .stat-number{font-size:26px}
+ .quick-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="logo">NEX<span>O</span><i>RA</i></div>
+ <div class="top-right">
+  <input class="search" id="globalSearch" placeholder="⌕ Search NEXORA..." onkeydown="if(event.key==='Enter')searchApp()">
+  <div class="avatar">N</div>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="section-label">MAIN MENU</div>
+ <button class="nav active" onclick="page('home',this)"><span class="ico">⌂</span>Home</button>
+ <button class="nav" onclick="page('ai',this)"><span class="ico">✧</span>AI Studio</button>
+ <button class="nav" onclick="page('explore',this)"><span class="ico">◈</span>Explore</button>
+ <div class="section-label">WORKSPACE</div>
+ <button class="nav" onclick="page('projects',this)"><span class="ico">▣</span>Projects</button>
+ <button class="nav" onclick="page('notes',this)"><span class="ico">▤</span>Notes</button>
+ <button class="nav" onclick="page('bookmarks',this)"><span class="ico">☆</span>Bookmarks</button>
+ <div class="section-label">UTILITIES</div>
+ <button class="nav" onclick="page('tools',this)"><span class="ico">⚡</span>Smart Tools</button>
+ <button class="nav" onclick="page('settings',this)"><span class="ico">⚙</span>Settings</button>
+</aside>
+
+<main>
+<section id="home" class="page">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">✦ YOUR PERSONAL DIGITAL UNIVERSE</div>
+   <h1>Think bigger.<br><span class="gradient-text">Create beyond.</span></h1>
+   <p>Your ideas, projects, tools and productivity — all connected in one powerful space.</p>
+   <div class="hero-buttons">
+    <button class="btn" onclick="page('ai')">Explore AI Studio ↗</button>
+    <button class="btn blue" onclick="page('projects')">Create Project +</button>
+   </div>
+  </div>
+ </div>
+ <div class="heading"><div><h1>Command Center</h1><div class="sub">Your digital life at a glance.</div></div><span class="eyebrow">● SYSTEM ONLINE</span></div>
+ <div class="stats">
+  <div class="glass stat" style="--glow:var(--blue)"><div class="stat-icon">▣</div><div class="stat-label">TOTAL PROJECTS</div><div class="stat-number" id="pc">0</div></div>
+  <div class="glass stat" style="--glow:var(--pink)"><div class="stat-icon">▤</div><div class="stat-label">SAVED NOTES</div><div class="stat-number" id="nc">0</div></div>
+  <div class="glass stat" style="--glow:var(--yellow)"><div class="stat-icon">☆</div><div class="stat-label">BOOKMARKS</div><div class="stat-number" id="bc">0</div></div>
+  <div class="glass stat" style="--glow:var(--blue)"><div class="stat-icon">⚡</div><div class="stat-label">TOOLS AVAILABLE</div><div class="stat-number">04</div></div>
+ </div>
+ <div class="content-grid">
+  <div>
+   <div class="glass panel">
+    <div class="panel-head"><h2>Activity Overview</h2><span class="eyebrow">LIVE VIEW</span></div>
+    <div class="chart">
+     <div class="bar" style="--h:45%;height:45%"></div>
+     <div class="bar" style="--h:70%;height:70%"></div>
+     <div class="bar" style="--h:55%;height:55%"></div>
+     <div class="bar" style="--h:88%;height:88%"></div>
+     <div class="bar" style="--h:62%;height:62%"></div>
+     <div class="bar" style="--h:100%;height:100%"></div>
+     <div class="bar" style="--h:76%;height:76%"></div>
+    </div>
+    <div class="bar-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+   </div>
+   <div class="glass panel">
+    <h2>Quick Launch</h2>
+    <div class="quick-grid">
+     <div class="quick" onclick="page('ai')"><span>✧</span><b>AI Studio</b></div>
+     <div class="quick" onclick="page('projects')"><span>▣</span><b>Projects</b></div>
+     <div class="quick" onclick="page('notes')"><span>▤</span><b>Notes</b></div>
+     <div class="quick" onclick="page('tools')"><span>⚡</span><b>Tools</b></div>
+     <div class="quick" onclick="page('bookmarks')"><span>☆</span><b>Links</b></div>
+     <div class="quick" onclick="page('settings')"><span>⚙</span><b>Settings</b></div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="glass panel">
+    <h2>Workspace Status</h2>
+    <div class="activity"><span class="dot" style="--dot:var(--blue)"></span><div>Frontend interface<small>Active and running</small></div></div>
+    <div class="activity"><span class="dot" style="--dot:var(--pink)"></span><div>Local storage<small>Available in this browser</small></div></div>
+    <div class="activity"><span class="dot" style="--dot:var(--yellow)"></span><div>AI connection<small>Not connected yet</small></div></div>
+   </div>
+   <div class="glass panel">
+    <h2>Your Progress</h2>
+    <p class="sub">NEXORA development roadmap</p>
+    <p>Frontend interface</p><div class="progress"><span style="--w:100%"></span></div>
+    <p>AI integration</p><div class="progress"><span style="--w:8%"></span></div>
+    <p>Cloud database</p><div class="progress"><span style="--w:0%"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ai" class="page hidden">
+ <div class="heading"><div><h1>✧ AI <span class="gradient-text">Studio</span></h1><p class="sub">A dedicated space for intelligent workflows.</p></div><span class="eyebrow">NEXORA INTELLIGENCE</span></div>
+ <div class="glass panel">
+  <div class="chatbox" id="chat">
+   <div class="bubble bot">Welcome to NEXORA AI Studio. Your AI workspace interface is ready. A real AI model will be connected in the next development phase.</div>
+  </div>
+  <textarea class="input" id="prompt" placeholder="Ask something or describe your idea..."></textarea>
+  <button class="btn blue" onclick="sendMessage()">Send message ↗</button>
+ </div>
+</section>
+
+<section id="explore" class="page hidden">
+ <h1>Explore <span class="gradient-text">NEXORA</span></h1>
+ <p class="sub">Discover the tools inside your digital universe.</p>
+ <div class="stats">
+  <div class="glass panel"><h2>✧ AI Studio</h2><p class="sub">Your future AI assistant.</p><button class="btn blue" onclick="page('ai')">Open</button></div>
+  <div class="glass panel"><h2>⚡ Smart Tools</h2><p class="sub">Everyday utilities.</p><button class="btn" onclick="page('tools')">Open</button></div>
+  <div class="glass panel"><h2>▣ Project Studio</h2><p class="sub">Organize your creations.</p><button class="btn pink" onclick="page('projects')">Open</button></div>
+ </div>
+</section>
+
+<section id="projects" class="page hidden">
+ <h1>Project <span class="gradient-text">Studio</span></h1><p class="sub">Build, organize and track your ideas.</p>
+ <div class="glass panel">
+  <input class="input" id="projectInput" placeholder="Give your project a name">
+  <button class="btn" onclick="addProject()">+ Create project</button>
+ </div><div id="projectList"></div>
+</section>
+
+<section id="notes" class="page hidden">
+ <h1>My <span class="gradient-text">Notes</span></h1><p class="sub">A clean space for your thoughts.</p>
+ <div class="glass panel">
+  <input class="input" id="noteTitle" placeholder="Note title">
+  <textarea class="input" id="noteText" placeholder="Write something worth remembering..."></textarea>
+  <button class="btn pink" onclick="addNote()">Save note</button>
+ </div><div id="noteList"></div>
+</section>
+
+<section id="bookmarks" class="page hidden">
+ <h1>Smart <span class="gradient-text">Bookmarks</span></h1><p class="sub">Your favourite websites in one place.</p>
+ <div class="glass panel">
+  <input class="input" id="linkName" placeholder="Website name">
+  <input class="input" id="linkURL" placeholder="https://example.com">
+  <button class="btn blue" onclick="addBookmark()">Save bookmark</button>
+ </div><div id="bookmarkList"></div>
+</section>
+
+<section id="tools" class="page hidden">
+ <h1>Smart <span class="gradient-text">Tools</span></h1><p class="sub">Useful tools for your everyday workflow.</p>
+ <div class="glass panel">
+  <h2>Calculator</h2>
+  <input class="input" id="calc" placeholder="Example: 120 * 5 + 20">
+  <button class="btn" onclick="calculate()">Calculate</button>
+  <div class="tool-result" id="calcResult"></div>
+ </div>
+ <div class="glass panel">
+  <h2>Word Counter</h2>
+  <textarea class="input" id="words" oninput="countWords()" placeholder="Enter your text..."></textarea>
+  <p id="wordCount" class="sub">0 words · 0 characters</p>
+ </div>
+ <div class="glass panel">
+  <h2>Quick Timer</h2>
+  <input class="input" id="timerSeconds" type="number" min="1" placeholder="Seconds">
+  <div class="tool-result" id="timerDisplay">00:00</div>
+  <button class="btn blue" onclick="startTimer()">Start timer</button>
+  <button class="btn pink" onclick="stopTimer()">Stop</button>
+ </div>
+</section>
+
+<section id="settings" class="page hidden">
+ <h1>System <span class="gradient-text">Settings</span></h1><p class="sub">Your NEXORA environment.</p>
+ <div class="glass panel">
+  <h2>Appearance</h2><p class="sub">Your selected colour identity.</p>
+  <div class="quick-grid">
+   <div class="quick"><span style="color:#ffd84d">●</span><b>Yellow</b></div>
+   <div class="quick"><span style="color:#ff4fa3">●</span><b>Pink</b></div>
+   <div class="quick"><span style="color:#438bff">●</span><b>Blue</b></div>
+  </div>
+ </div>
+ <div class="glass panel">
+  <h2>About NEXORA</h2>
+  <p class="sub">Personal all-in-one digital platform.</p>
+  <p>Version 2.0 · Frontend experience</p>
+  <p class="sub">Your workspace data is stored in this browser. It is not yet synced to the cloud.</p>
+ </div>
+</section>
+<div class="footer">NEXORA © 2026 · DESIGNED BEYOND LIMITS</div>
+</main>
+</div>
+
+<script>
+const read=k=>JSON.parse(localStorage.getItem(k)||"[]");
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function page(id,button){
+ document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else document.querySelectorAll('.nav').forEach(x=>{
+  if(x.getAttribute('onclick')?.includes("'"+id+"'"))x.classList.add('active');
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function update(){
+ pc.textContent=read('nx_p').length;
+ nc.textContent=read('nx_n').length;
+ bc.textContent=read('nx_b').length;
+}
+function addProject(){
+ let v=projectInput.value.trim();if(!v)return;
+ let d=read('nx_p');d.push(v);write('nx_p',d);projectInput.value='';render();
+}
+function addNote(){
+ let t=noteTitle.value.trim(),v=noteText.value.trim();if(!t||!v)return;
+ let d=read('nx_n');d.push({t,v});write('nx_n',d);
+ noteTitle.value='';noteText.value='';render();
+}
+function addBookmark(){
+ let n=linkName.value.trim(),u=linkURL.value.trim();if(!n||!u)return;
+ if(!/^https?:\/\//i.test(u))u='https://'+u;
+ try{if(!['http:','https:'].includes(new URL(u).protocol))return;}catch{return;}
+ let d=read('nx_b');d.push({n,u});write('nx_b',d);
+ linkName.value='';linkURL.value='';render();
+}
+function remove(k,i){let d=read(k);d.splice(i,1);write(k,d);render()}
+function render(){
+ projectList.innerHTML=read('nx_p').map((v,i)=>`<div class="glass item"><b>${safe(v)}</b><button class="delete" onclick="remove('nx_p',${i})">Delete</button></div>`).join('')||'<div class="empty">No projects yet. Create your first one.</div>';
+ noteList.innerHTML=read('nx_n').map((v,i)=>`<div class="glass panel"><h3>${safe(v.t)}</h3><p>${safe(v.v)}</p><button class="delete" onclick="remove('nx_n',${i})">Delete</button></div>`).join('')||'<div class="empty">Your notes will appear here.</div>';
+ bookmarkList.innerHTML=read('nx_b').map((v,i)=>`<div class="glass item"><a style="color:#83aaff" target="_blank" rel="n
